@@ -1,0 +1,4 @@
+interface:
+  display_name: "Share Skill"
+  short_description: "Package and share Codex skills"
+  default_prompt: "Package one or more local Codex skills into a shareable git repo with install instructions and dependency setup."

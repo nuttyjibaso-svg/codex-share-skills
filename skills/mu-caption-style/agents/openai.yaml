@@ -1,0 +1,4 @@
+interface:
+  display_name: "MU Caption Style"
+  short_description: "MU caption brand wording rules"
+  default_prompt: "Write or revise MU content captions using the stored brand, jargon, and approval-before-docx rules."
