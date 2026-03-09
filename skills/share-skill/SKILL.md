@@ -31,7 +31,7 @@ Use `scripts/export_skills.py` to initialize or update a share repo.
 Example:
 
 ```bash
-python3 scripts/export_skills.py /path/to/repo mu-caption-style share-skill --requirement PyYAML==6.0.3
+python3 scripts/export_skills.py /path/to/repo mu-caption-style share-skill --requirement PyYAML==6.0.3 --clone-url https://github.com/OWNER/REPO.git --repo-dir REPO
 ```
 
 The script will:

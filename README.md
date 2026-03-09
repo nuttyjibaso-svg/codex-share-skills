@@ -2,6 +2,12 @@
 
 Shareable Codex skills for our workflow.
 
+## Quick share message
+
+Hey install this skill for our work:
+
+https://github.com/nuttyjibaso-svg/codex-share-skills
+
 ## Included skills
 
 - `mu-caption-style`
@@ -10,8 +16,8 @@ Shareable Codex skills for our workflow.
 ## Install
 
 ```bash
-git clone <REPO_URL>
-cd MU Contents
+git clone https://github.com/nuttyjibaso-svg/codex-share-skills.git
+cd codex-share-skills
 python3 install.py
 ```
 

@@ -81,6 +81,12 @@ README_TEMPLATE = """# {repo_name}
 
 Shareable Codex skills for our workflow.
 
+## Quick share message
+
+Hey install this skill for our work:
+
+{share_url}
+
 ## Included skills
 
 {skill_bullets}
@@ -144,6 +150,10 @@ def parse_args() -> argparse.Namespace:
         default="<REPO_URL>",
         help="Clone URL placeholder to include in README.",
     )
+    parser.add_argument(
+        "--repo-dir",
+        help="Directory name users should cd into after cloning. Defaults to the repo root directory name.",
+    )
     return parser.parse_args()
 
 
@@ -173,12 +183,19 @@ def write_installers(repo_root: Path) -> None:
     install_sh.chmod(0o755)
 
 
-def write_readme(repo_root: Path, repo_name: str, clone_url: str, skills: list[str]) -> None:
+def write_readme(
+    repo_root: Path,
+    repo_name: str,
+    clone_url: str,
+    repo_dir: str,
+    skills: list[str],
+) -> None:
     skill_bullets = "\n".join(f"- `{skill}`" for skill in skills)
     readme = README_TEMPLATE.format(
         repo_name=repo_name,
-        repo_dir=repo_root.name,
+        repo_dir=repo_dir,
         clone_url=clone_url,
+        share_url=clone_url.replace(".git", ""),
         skill_bullets=skill_bullets,
     )
     (repo_root / "README.md").write_text(readme, encoding="utf-8")
@@ -199,6 +216,7 @@ def main() -> int:
         repo_root=repo_root,
         repo_name=args.repo_name or repo_root.name,
         clone_url=args.clone_url,
+        repo_dir=args.repo_dir or repo_root.name,
         skills=args.skills,
     )
     return 0
